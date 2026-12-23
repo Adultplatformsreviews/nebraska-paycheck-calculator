@@ -1,11 +1,12 @@
 /* Nebraska paycheck estimate.
    Educational only. Not tax, legal, or payroll advice.
-   Federal income tax: IRS Publication 15-T (2026) Worksheet 1A percentage method.
+   Federal income tax: IRS Publication 15-T Worksheet 1A percentage method
+   for the pay date's year (2026 or 2027).
    Nebraska: Circular EN percentage-method tables for the pay date's year.
    2027 filing brackets are in IRS Revenue Procedure 2026-35. The 2027
-   Publication 15-T is an early-release draft, so 2027 pay dates still use the
-   2026 federal income-tax schedules. Social Security wage base and Nebraska
-   tables do switch on January 1, 2027. */
+   Publication 15-T (finalized December 9, 2026) is the federal withholding
+   schedule for 2027 pay dates. Social Security wage base and Nebraska
+   tables also switch on January 1, 2027. */
 (function (root, factory) {
   var api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -18,10 +19,11 @@
   var ADDL_MED_RATE = 0.009;
   var ADDL_MED_THRESHOLD = 200000;
 
-  /* Pub 15-T (2026) annual percentage method.
+  /* Pub 15-T annual percentage method.
      Standard rows apply after the Worksheet 1A line 1g subtraction.
-     Step 2 rows apply when that subtraction is zero. */
-  var FED = {
+     Step 2 rows apply when that subtraction is zero.
+     Line 1g stays $8,600 / $12,900 in both the 2026 and 2027 worksheets. */
+  var FED_2026 = {
     adjust: { single: 8600, married: 12900, hoh: 8600 },
     standard: {
       single: [
@@ -85,6 +87,75 @@
         { atLeast: 112950, base: 19603.5, rate: 0.32, over: 112950 },
         { atLeast: 140175, base: 28315.5, rate: 0.35, over: 140175 },
         { atLeast: 332375, base: 95585.5, rate: 0.37, over: 332375 }
+      ]
+    }
+  };
+
+  /* Pub 15-T (2027) annual percentage method, finalized December 9, 2026. */
+  var FED_2027 = {
+    adjust: { single: 8600, married: 12900, hoh: 8600 },
+    standard: {
+      single: [
+        { atLeast: 0, base: 0, rate: 0, over: 0 },
+        { atLeast: 8000, base: 0, rate: 0.10, over: 8000 },
+        { atLeast: 20800, base: 1280, rate: 0.12, over: 20800 },
+        { atLeast: 60025, base: 5987, rate: 0.22, over: 60025 },
+        { atLeast: 117125, base: 18549, rate: 0.24, over: 117125 },
+        { atLeast: 216325, base: 42357, rate: 0.32, over: 216325 },
+        { atLeast: 272550, base: 60349, rate: 0.35, over: 272550 },
+        { atLeast: 669375, base: 199237.75, rate: 0.37, over: 669375 }
+      ],
+      married: [
+        { atLeast: 0, base: 0, rate: 0, over: 0 },
+        { atLeast: 20300, base: 0, rate: 0.10, over: 20300 },
+        { atLeast: 45900, base: 2560, rate: 0.12, over: 45900 },
+        { atLeast: 124350, base: 11974, rate: 0.22, over: 124350 },
+        { atLeast: 238550, base: 37098, rate: 0.24, over: 238550 },
+        { atLeast: 436950, base: 84714, rate: 0.32, over: 436950 },
+        { atLeast: 549400, base: 120698, rate: 0.35, over: 549400 },
+        { atLeast: 813950, base: 213290.50, rate: 0.37, over: 813950 }
+      ],
+      hoh: [
+        { atLeast: 0, base: 0, rate: 0, over: 0 },
+        { atLeast: 16325, base: 0, rate: 0.10, over: 16325 },
+        { atLeast: 34575, base: 1825, rate: 0.12, over: 34575 },
+        { atLeast: 85975, base: 7993, rate: 0.22, over: 85975 },
+        { atLeast: 125425, base: 16672, rate: 0.24, over: 125425 },
+        { atLeast: 224625, base: 40480, rate: 0.32, over: 224625 },
+        { atLeast: 280875, base: 58480, rate: 0.35, over: 280875 },
+        { atLeast: 677675, base: 197360, rate: 0.37, over: 677675 }
+      ]
+    },
+    step2: {
+      single: [
+        { atLeast: 0, base: 0, rate: 0, over: 0 },
+        { atLeast: 8300, base: 0, rate: 0.10, over: 8300 },
+        { atLeast: 14700, base: 640, rate: 0.12, over: 14700 },
+        { atLeast: 34313, base: 2993.50, rate: 0.22, over: 34313 },
+        { atLeast: 62863, base: 9274.50, rate: 0.24, over: 62863 },
+        { atLeast: 112463, base: 21178.50, rate: 0.32, over: 112463 },
+        { atLeast: 140575, base: 30174.50, rate: 0.35, over: 140575 },
+        { atLeast: 338988, base: 99618.88, rate: 0.37, over: 338988 }
+      ],
+      married: [
+        { atLeast: 0, base: 0, rate: 0, over: 0 },
+        { atLeast: 16600, base: 0, rate: 0.10, over: 16600 },
+        { atLeast: 29400, base: 1280, rate: 0.12, over: 29400 },
+        { atLeast: 68625, base: 5987, rate: 0.22, over: 68625 },
+        { atLeast: 125725, base: 18549, rate: 0.24, over: 125725 },
+        { atLeast: 224925, base: 42357, rate: 0.32, over: 224925 },
+        { atLeast: 281150, base: 60349, rate: 0.35, over: 281150 },
+        { atLeast: 413425, base: 106645.25, rate: 0.37, over: 413425 }
+      ],
+      hoh: [
+        { atLeast: 0, base: 0, rate: 0, over: 0 },
+        { atLeast: 12463, base: 0, rate: 0.10, over: 12463 },
+        { atLeast: 21588, base: 912.50, rate: 0.12, over: 21588 },
+        { atLeast: 47288, base: 3996.50, rate: 0.22, over: 47288 },
+        { atLeast: 67013, base: 8336, rate: 0.24, over: 67013 },
+        { atLeast: 116613, base: 20240, rate: 0.32, over: 116613 },
+        { atLeast: 144738, base: 29240, rate: 0.35, over: 144738 },
+        { atLeast: 343138, base: 98680, rate: 0.37, over: 343138 }
       ]
     }
   };
@@ -208,13 +279,18 @@
     return 26;
   }
 
+  function federalRules(year) {
+    return year >= 2027 ? FED_2027 : FED_2026;
+  }
+
   function federalPeriod(opts) {
     var status = statusKey(opts.status);
     var step2 = !!opts.step2;
+    var fed = federalRules(opts.year || 2027);
     var annual = nonneg(opts.annualWages) + nonneg(opts.otherIncome);
-    var adjust = step2 ? 0 : FED.adjust[status];
+    var adjust = step2 ? 0 : fed.adjust[status];
     var adjusted = Math.max(0, annual - nonneg(opts.deductions) - adjust);
-    var table = (step2 ? FED.step2 : FED.standard)[status];
+    var table = (step2 ? fed.step2 : fed.standard)[status];
     var annualTax = Math.max(0, percentageMethod(adjusted, table));
     var periods = opts.periods || 26;
     var per = annualTax / periods - nonneg(opts.credits) / periods;
@@ -244,6 +320,7 @@
     var posttax = nonneg(input.posttax);
 
     var fit = input.exemptFit ? 0 : federalPeriod({
+      year: year,
       annualWages: incomeWages,
       periods: periods,
       status: input.fedStatus,
@@ -534,7 +611,7 @@
           '<button class="btn" type="button" data-calc>Calculate take-home</button>' +
           '<details class="pc-assumptions"><summary>Assumptions behind this estimate</summary>' +
             '<ul>' +
-              '<li>Federal income tax follows IRS Publication 15-T (2026) Worksheet 1A for a 2020 or later W-4. Pay dates in 2027 still use those federal schedules. The IRS has announced 2027 filing brackets, and the 2027 Publication 15-T is only an early-release draft. Withholding is kept in cents.</li>' +
+              '<li>Federal income tax follows IRS Publication 15-T Worksheet 1A for a 2020 or later W-4. A 2026 pay date uses the 2026 tables. A 2027 pay date uses the 2027 tables finalized December 9, 2026. Withholding is kept in cents.</li>' +
               '<li>Social Security is 6.2% up to $184,500 of 2026 wages or $192,300 of 2027 wages. Medicare is 1.45% on all wages, plus 0.9% Additional Medicare Tax above $200,000. The estimate treats this job as the only job and this pay as the rate for the full year.</li>' +
               '<li>Nebraska tax uses the Circular EN percentage-method table for the paycheck frequency. A 2026 pay date uses the 2026 tables (about 2.26%–4.60%). A 2027 pay date uses the 2027 tables (about 2.26%–4.03%). One allowance is $2,440 in 2026 and $2,510 in 2027.</li>' +
               '<li>Hourly and overtime pay are annualized as weekly amounts × 52, then divided by the number of paychecks. That matches a steady schedule, not a single unusual week on a semi-monthly calendar.</li>' +
